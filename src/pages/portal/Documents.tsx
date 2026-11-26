@@ -59,7 +59,7 @@ export default function PortalDocuments() {
             />
           </Card>
           <div className="card card-pad row" style={{ alignItems: 'flex-start' }}>
-            <Lock size={20} color="#16a34a" style={{ flexShrink: 0 }} />
+            <Lock size={20} style={{ flexShrink: 0, color: 'var(--accent)' }} />
             <p className="muted" style={{ fontSize: 13 }}>
               In this demo, files stay in your browser memory only — nothing is uploaded to a server.
             </p>

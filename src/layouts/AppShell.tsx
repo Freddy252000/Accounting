@@ -1,8 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Bell, LogOut, Menu, type LucideIcon } from 'lucide-react';
+import { Bell, CalendarDays, LogOut, Menu, type LucideIcon } from 'lucide-react';
+import { TODAY } from '../data/mock';
+import { date } from '../lib/format';
 import { Logo } from '../components/Logo';
 import { Avatar } from '../components/ui';
+import { ThemePicker, ThemeToggle } from '../components/ThemePicker';
 import { useAuth } from '../context/AuthContext';
 
 export interface NavItem {
@@ -76,6 +79,12 @@ export default function AppShell({ variant, nav, user, sidebarExtra, topbarRight
           </button>
           <div style={{ flex: 1 }} />
           {topbarRight}
+          <span className="topbar-date">
+            <CalendarDays size={15} />
+            {date(TODAY, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}
+          </span>
+          <ThemeToggle />
+          <ThemePicker />
           <button className="icon-btn" aria-label="Notifications">
             <Bell size={18} />
             <span className="dot" />

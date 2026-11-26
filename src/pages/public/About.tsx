@@ -25,7 +25,7 @@ export default function About() {
         <div className="container grid g-4">
           {[['1,200+', 'Active clients'], ['£3.4m', 'Tax saved for clients last year'], ['99.6%', 'Returns filed on time'], ['4.8/5', 'Average client rating']].map(([v, l]) => (
             <div className="card card-pad" key={l} style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: 32, fontWeight: 800, color: 'var(--navy-800)' }}>{v}</div>
+              <div style={{ fontSize: 32, fontWeight: 800, color: 'var(--heading)' }}>{v}</div>
               <div className="muted">{l}</div>
             </div>
           ))}

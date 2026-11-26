@@ -21,7 +21,7 @@ export default function Contact() {
           <div className="card card-pad">
             {sent ? (
               <div className="empty" style={{ color: 'var(--text)' }}>
-                <CheckCircle2 size={44} color="#16a34a" />
+                <CheckCircle2 size={44} style={{ color: 'var(--accent)' }} />
                 <h3 style={{ marginTop: 12 }}>Thanks — message received</h3>
                 <p className="muted" style={{ marginTop: 6 }}>This is a demo, so nothing was actually sent.</p>
                 <button className="btn btn-outline" style={{ marginTop: 18 }} onClick={() => setSent(false)}>Send another</button>

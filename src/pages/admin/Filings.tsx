@@ -40,7 +40,7 @@ export default function AdminFilings() {
       <PageHead title="Filings" subtitle="Track and update every return across the practice." />
       <div className="grid g-3" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', marginBottom: 20, gap: 12 }}>
         {counts.map(({ s, n }) => (
-          <button key={s} className="card card-pad" style={{ textAlign: 'left', cursor: 'pointer', borderColor: status === s ? 'var(--navy-800)' : undefined }} onClick={() => setStatus(status === s ? 'All statuses' : s)}>
+          <button key={s} className="card card-pad" style={{ textAlign: 'left', cursor: 'pointer', borderColor: status === s ? 'var(--accent)' : undefined }} onClick={() => setStatus(status === s ? 'All statuses' : s)}>
             <div className="subtle">{s}</div>
             <div style={{ fontSize: 24, fontWeight: 800 }}>{n}</div>
           </button>

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { AlertTriangle, ArrowRight, CalendarDays, CheckCircle2, FileCheck2, PoundSterling, UploadCloud, Users, CreditCard, MessageSquare } from 'lucide-react';
 import { useData } from '../../context/DataContext';
+import { useTheme } from '../../context/ThemeContext';
 import { activity, deadlines, revenueByMonth, team } from '../../data/mock';
 import type { FilingStatus } from '../../types';
 import { date, dateTime, daysUntil, money } from '../../lib/format';
@@ -21,6 +22,8 @@ const activityIcon = { submit: CheckCircle2, upload: UploadCloud, payment: Credi
 
 export default function AdminDashboard() {
   const { clients, filings, invoices } = useData();
+  const { colors: c } = useTheme();
+  const tooltipStyle = { borderRadius: 12, border: `1px solid ${c.border}`, background: c.surface, color: c.heading, boxShadow: '0 12px 30px -12px rgba(0,0,0,.35)' };
   const active = clients.filter((c) => c.status !== 'Inactive');
   const mrr = active.reduce((s, c) => s + c.monthlyFee, 0);
   const overdue = invoices.filter((i) => i.status === 'Overdue');
@@ -51,16 +54,16 @@ export default function AdminDashboard() {
               <AreaChart data={revenueByMonth} margin={{ top: 10, right: 8, left: -8, bottom: 0 }}>
                 <defs>
                   <linearGradient id="rev" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#16a34a" stopOpacity={0.25} />
-                    <stop offset="100%" stopColor="#16a34a" stopOpacity={0} />
+                    <stop offset="0%" stopColor={c.accent} stopOpacity={0.3} />
+                    <stop offset="100%" stopColor={c.accent} stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid stroke="#eef2f7" vertical={false} />
-                <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fill: '#8592a6', fontSize: 12 }} />
-                <YAxis tickLine={false} axisLine={false} tick={{ fill: '#8592a6', fontSize: 12 }} tickFormatter={(v) => `£${v / 1000}k`} />
-                <Tooltip formatter={(v: number) => money(v, true)} contentStyle={{ borderRadius: 10, border: '1px solid #e5e9f0' }} />
-                <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#16a34a" strokeWidth={2.5} fill="url(#rev)" />
-                <Area type="monotone" dataKey="expenses" name="Expenses" stroke="#0b2a5b" strokeWidth={2} fill="transparent" strokeDasharray="4 4" />
+                <CartesianGrid stroke={c.border} vertical={false} />
+                <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fill: c.text3, fontSize: 12 }} />
+                <YAxis tickLine={false} axisLine={false} tick={{ fill: c.text3, fontSize: 12 }} tickFormatter={(v) => `£${v / 1000}k`} />
+                <Tooltip formatter={(v: number) => money(v, true)} contentStyle={tooltipStyle} />
+                <Area type="monotone" dataKey="revenue" name="Revenue" stroke={c.accent} strokeWidth={2.5} fill="url(#rev)" />
+                <Area type="monotone" dataKey="expenses" name="Expenses" stroke={c.text2} strokeWidth={2} fill="transparent" strokeDasharray="4 4" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -70,8 +73,8 @@ export default function AdminDashboard() {
             <ResponsiveContainer>
               <BarChart data={byStatus} layout="vertical" margin={{ top: 0, right: 16, left: 10, bottom: 0 }}>
                 <XAxis type="number" hide allowDecimals={false} />
-                <YAxis type="category" dataKey="status" width={110} tickLine={false} axisLine={false} tick={{ fill: '#475569', fontSize: 12 }} />
-                <Tooltip cursor={{ fill: '#f6f8fb' }} contentStyle={{ borderRadius: 10, border: '1px solid #e5e9f0' }} />
+                <YAxis type="category" dataKey="status" width={110} tickLine={false} axisLine={false} tick={{ fill: c.text2, fontSize: 12 }} />
+                <Tooltip cursor={{ fill: c.surface2 }} contentStyle={tooltipStyle} />
                 <Bar dataKey="count" name="Filings" radius={[0, 6, 6, 0]} barSize={18}>
                   {byStatus.map((s) => <Cell key={s.status} fill={statusColor[s.status]} />)}
                 </Bar>
@@ -82,7 +85,7 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid g-3">
-        <Card title="Upcoming deadlines" icon={<CalendarDays size={18} color="#d97706" />} footer={<Link to="/admin/deadlines" className="link">All deadlines <ArrowRight size={15} /></Link>}>
+        <Card title="Upcoming deadlines" icon={<CalendarDays size={18} style={{ color: 'var(--amber-600)' }} />} footer={<Link to="/admin/deadlines" className="link">All deadlines <ArrowRight size={15} /></Link>}>
           {upcoming.map((d) => (
             <div className="list-item" key={d.id}>
               <div style={{ flex: 1, minWidth: 0 }}>

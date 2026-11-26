@@ -10,7 +10,7 @@ export function MessageCenter({ clientId, as, author }: { clientId?: string; as:
   const visible = threads.filter((t) => !clientId || t.clientId === clientId);
   const [active, setActive] = useState(visible[0]?.id);
   const [text, setText] = useState('');
-  const end = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
   const thread = visible.find((t) => t.id === active);
   const msgs = messages.filter((m) => m.threadId === active);
 
@@ -18,7 +18,12 @@ export function MessageCenter({ clientId, as, author }: { clientId?: string; as:
     if (active && as === 'staff') markThreadRead(active);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active]);
-  useEffect(() => end.current?.scrollIntoView({ block: 'end' }), [msgs.length, active]);
+  // Keep the newest message in view. Scroll only the message list (not the page), and use a block body:
+  // an effect must not return a value, and Element.scrollIntoView() now returns a Promise in Chrome.
+  useEffect(() => {
+    const el = list.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [msgs.length, active]);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -53,14 +58,14 @@ export function MessageCenter({ clientId, as, author }: { clientId?: string; as:
             <div className="card-head" style={{ paddingBottom: 14, borderBottom: '1px solid var(--border)' }}>
               <h3>{thread.subject}</h3>
             </div>
-            <div className="chat-msgs">
+            <div className="chat-msgs" ref={list}>
               {msgs.map((m) => {
                 const mine = m.from === as;
                 return (
                   <div key={m.id} className={`bubble ${mine ? 'mine' : ''}`}>
                     {!mine && (
                       <div className="row" style={{ gap: 8, marginBottom: 6 }}>
-                        <Avatar name={m.author} size="sm" color={m.from === 'staff' ? '#16a34a' : '#0b2a5b'} />
+                        <Avatar name={m.author} size="sm" color={m.from === 'staff' ? 'var(--accent)' : '#0b2a5b'} />
                         <strong style={{ fontSize: 13 }}>{m.author}</strong>
                       </div>
                     )}
@@ -69,7 +74,6 @@ export function MessageCenter({ clientId, as, author }: { clientId?: string; as:
                   </div>
                 );
               })}
-              <div ref={end} />
             </div>
             <form className="chat-input" onSubmit={submit}>
               <input className="input" value={text} onChange={(e) => setText(e.target.value)} placeholder="Write a message…" />

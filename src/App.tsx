@@ -41,7 +41,7 @@ function RequireRole({ role, children }: { role: Role; children: ReactNode }) {
 function NotFound() {
   return (
     <div className="empty" style={{ padding: '120px 20px' }}>
-      <h1 style={{ fontSize: 48, color: 'var(--navy-800)' }}>404</h1>
+      <h1 style={{ fontSize: 48, color: 'var(--heading)' }}>404</h1>
       <p className="muted" style={{ margin: '8px 0 20px' }}>We couldn’t find that page.</p>
       <Link to="/" className="btn btn-primary">Back home</Link>
     </div>

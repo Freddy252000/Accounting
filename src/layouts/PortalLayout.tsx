@@ -28,7 +28,7 @@ export default function PortalLayout() {
       user={{ name: me.name, subtitle: `Director · ${me.company}`, color: '#0b2a5b' }}
       sidebarExtra={
         <div className="card card-pad row" style={{ alignItems: 'flex-start', boxShadow: 'none' }}>
-          <ShieldCheck size={22} color="#16a34a" style={{ flexShrink: 0 }} />
+          <ShieldCheck size={22} style={{ flexShrink: 0, color: 'var(--accent)' }} />
           <div>
             <div className="strong" style={{ fontSize: 13 }}>Secure client portal</div>
             <div className="subtle" style={{ fontSize: 12 }}>Your data is encrypted and protected in line with UK GDPR.</div>

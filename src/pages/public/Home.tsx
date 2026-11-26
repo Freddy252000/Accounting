@@ -146,7 +146,7 @@ export default function Home() {
         <div className="container grid g-2" style={{ alignItems: 'center', gap: 48 }}>
           <div>
             <span className="eyebrow">Your client portal</span>
-            <h2 style={{ fontSize: 34, fontWeight: 800, color: 'var(--navy-900)', margin: '10px 0 14px' }}>
+            <h2 style={{ fontSize: 34, fontWeight: 800, color: 'var(--heading)', margin: '10px 0 14px' }}>
               Everything in one secure place
             </h2>
             <p className="muted" style={{ fontSize: 17 }}>

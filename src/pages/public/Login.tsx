@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Briefcase, CheckCircle2, User } from 'lucide-react';
 import { Logo } from '../../components/Logo';
+import { ThemePicker, ThemeToggle } from '../../components/ThemePicker';
 import { useAuth, type Role } from '../../context/AuthContext';
 
 /** Demo login: no credentials are checked or stored, it only picks which area to open. */
@@ -31,9 +32,13 @@ export default function Login() {
         <p style={{ color: '#8ea2c6', fontSize: 13 }}>Protected with 256-bit encryption · UK GDPR</p>
       </div>
       <div className="auth-main">
+        <div className="auth-tools row" style={{ gap: 8 }}>
+          <ThemeToggle />
+          <ThemePicker />
+        </div>
         <form onSubmit={submit} className="stack" style={{ width: 'min(420px, 100%)', gap: 20 }}>
           <div>
-            <h1 style={{ fontSize: 28, fontWeight: 800 }}>Welcome back</h1>
+            <h1 className="heading" style={{ fontSize: 28, fontWeight: 800 }}>Welcome back</h1>
             <p className="muted" style={{ marginTop: 6 }}>Demo mode — choose an area to explore. No password needed.</p>
           </div>
           <div className="stack" style={{ gap: 10 }}>
@@ -42,7 +47,7 @@ export default function Login() {
               { r: 'admin', icon: Briefcase, t: 'Practice admin panel', s: 'Signed in as Olivia Bennett, Managing Partner' },
             ] as const).map(({ r, icon: I, t, s }) => (
               <button type="button" key={r} className={`role-option ${role === r ? 'selected' : ''}`} onClick={() => setRole(r)}>
-                <span className={`ic-box ${role === r ? 'ic-green' : 'ic-blue'}`}><I size={20} /></span>
+                <span className={`ic-box ${role === r ? 'ic-accent' : 'ic-blue'}`}><I size={20} /></span>
                 <span>
                   <span className="strong" style={{ display: 'block' }}>{t}</span>
                   <span className="subtle">{s}</span>

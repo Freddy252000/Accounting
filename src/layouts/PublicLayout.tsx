@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Lock, Mail, Menu, Phone, X } from 'lucide-react';
 import { Logo } from '../components/Logo';
+import { ThemePicker, ThemeToggle } from '../components/ThemePicker';
 
 const links = [
   { to: '/services', label: 'Services' },
@@ -31,6 +32,8 @@ export default function PublicLayout() {
             ))}
           </nav>
           <div className="site-actions">
+            <ThemeToggle />
+            <ThemePicker />
             <a href="tel:08002461001" className="btn btn-ghost hide-sm">
               <Phone size={16} /> 0800 246 1001
             </a>

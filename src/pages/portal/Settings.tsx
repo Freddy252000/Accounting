@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useData } from '../../context/DataContext';
 import { CURRENT_CLIENT_ID } from '../../data/mock';
 import { Card, PageHead, useToast } from '../../components/ui';
+import { AppearanceCard } from '../../components/AppearanceCard';
 
 export default function PortalSettings() {
   const { clients, updateClient } = useData();
@@ -40,10 +41,13 @@ export default function PortalSettings() {
           ] as const).map(([k, label]) => (
             <label className="list-item" key={k} style={{ cursor: 'pointer' }}>
               <span style={{ flex: 1 }}>{label}</span>
-              <input type="checkbox" checked={prefs[k]} onChange={() => setPrefs({ ...prefs, [k]: !prefs[k] })} style={{ width: 18, height: 18, accentColor: '#16a34a' }} />
+              <input type="checkbox" checked={prefs[k]} onChange={() => setPrefs({ ...prefs, [k]: !prefs[k] })} style={{ width: 18, height: 18 }} />
             </label>
           ))}
         </Card>
+      </div>
+      <div style={{ marginTop: 20 }}>
+        <AppearanceCard />
       </div>
       {toast}
     </>

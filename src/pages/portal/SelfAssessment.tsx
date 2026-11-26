@@ -71,7 +71,7 @@ export default function SelfAssessmentPage() {
                   type="checkbox"
                   checked={d.done}
                   onChange={() => setDeductions((xs) => xs.map((x, j) => (j === idx ? { ...x, done: !x.done } : x)))}
-                  style={{ width: 18, height: 18, accentColor: '#16a34a' }}
+                  style={{ width: 18, height: 18 }}
                 />
                 <span style={{ flex: 1 }}>{d.item}</span>
                 <input
@@ -102,7 +102,7 @@ export default function SelfAssessmentPage() {
 
         <div className="stack" style={{ gap: 20 }}>
           <Card title="Estimated tax bill">
-            <div style={{ fontSize: 34, fontWeight: 800, color: 'var(--navy-800)' }} className="tabular">{money(tax)}</div>
+            <div style={{ fontSize: 34, fontWeight: 800, color: 'var(--heading)' }} className="tabular">{money(tax)}</div>
             <p className="subtle" style={{ marginTop: 6 }}>Payable by 31 Jan 2027 (excludes PAYE already deducted from salary).</p>
             <div className="divider" style={{ margin: '16px 0' }} />
             <div className="stack" style={{ gap: 8 }}>
@@ -111,8 +111,8 @@ export default function SelfAssessmentPage() {
               <div className="between"><span className="muted">Gift Aid (gross)</span><span className="tabular">−{money(giftAid)}</span></div>
             </div>
           </Card>
-          <div className="card card-pad row" style={{ alignItems: 'flex-start', background: 'var(--blue-50)', borderColor: '#c7d7fe' }}>
-            <Info size={20} color="#1d4ed8" style={{ flexShrink: 0 }} />
+          <div className="card card-pad row" style={{ alignItems: 'flex-start', background: 'var(--blue-50)', borderColor: 'var(--blue-line)' }}>
+            <Info size={20} style={{ flexShrink: 0, color: 'var(--blue-600)' }} />
             <p className="muted" style={{ fontSize: 13 }}>
               This is an illustrative estimate. Your accountant will confirm the final figure before anything is submitted to HMRC.
             </p>

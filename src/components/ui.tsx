@@ -59,7 +59,7 @@ export function StatCard({ label, value, icon, tone = 'blue', delta, hint }: {
   hint?: ReactNode;
 }) {
   return (
-    <div className="card stat">
+    <div className={`card stat stat-${tone}`}>
       <div className="between">
         <span className="muted" style={{ fontWeight: 600 }}>{label}</span>
         <span className={`ic-box ic-${tone}`}>{icon}</span>
@@ -175,7 +175,7 @@ export function Dropzone({ onFiles, compact }: { onFiles: (files: File[]) => voi
         if (e.dataTransfer.files.length) onFiles(Array.from(e.dataTransfer.files));
       }}
     >
-      <UploadCloud size={compact ? 28 : 36} color="#16a34a" />
+      <UploadCloud size={compact ? 28 : 36} style={{ color: 'var(--accent)' }} />
       <p className="strong" style={{ marginTop: 8 }}>Drag &amp; drop files here</p>
       <p className="subtle" style={{ margin: '4px 0 12px' }}>PDF, JPG, PNG, DOCX, XLSX · up to 25 MB</p>
       <button type="button" className="btn btn-outline btn-sm">Choose files</button>

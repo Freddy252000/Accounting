@@ -74,7 +74,7 @@ export default function PortalDashboard() {
 
         <Card
           title="HMRC deadlines"
-          icon={<CalendarDays size={18} color="#d97706" />}
+          icon={<CalendarDays size={18} style={{ color: 'var(--amber-600)' }} />}
           footer={<Link to="/portal/deadlines" className="link">View all deadlines <ArrowRight size={15} /></Link>}
         >
           {myDeadlines.map((d) => (
@@ -127,7 +127,7 @@ export default function PortalDashboard() {
               </Link>
             </div>
           </Card>
-          <Card title="Secure document upload" icon={<UploadCloud size={18} color="#16a34a" />}>
+          <Card title="Secure document upload" icon={<UploadCloud size={18} style={{ color: 'var(--accent)' }} />}>
             <Dropzone
               compact
               onFiles={(files) => {
@@ -139,7 +139,7 @@ export default function PortalDashboard() {
         </div>
       </div>
 
-      <Card title="Recent activity" icon={<ActivityIcon size={18} color="#16a34a" />}>
+      <Card title="Recent activity" icon={<ActivityIcon size={18} style={{ color: 'var(--accent)' }} />}>
         {activity
           .filter((a) => a.clientId === me.id)
           .map((a) => (

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Card, PageHead, useToast } from '../../components/ui';
+import { AppearanceCard } from '../../components/AppearanceCard';
 
 export default function AdminSettings() {
   const [toast, show] = useToast();
@@ -33,10 +34,13 @@ export default function AdminSettings() {
           ] as const).map(([k, label]) => (
             <label className="list-item" key={k} style={{ cursor: 'pointer' }}>
               <span style={{ flex: 1 }}>{label}</span>
-              <input type="checkbox" checked={rem[k]} onChange={() => { setRem({ ...rem, [k]: !rem[k] }); show('Reminder preference updated'); }} style={{ width: 18, height: 18, accentColor: '#16a34a' }} />
+              <input type="checkbox" checked={rem[k]} onChange={() => { setRem({ ...rem, [k]: !rem[k] }); show('Reminder preference updated'); }} style={{ width: 18, height: 18 }} />
             </label>
           ))}
         </Card>
+      </div>
+      <div style={{ marginTop: 20 }}>
+        <AppearanceCard />
       </div>
       {toast}
     </>

@@ -24,8 +24,8 @@ export default function VatReturnPage() {
       />
 
       {!submitted && (
-        <div className="card card-pad row" style={{ marginBottom: 20, background: 'var(--amber-50)', borderColor: '#fde68a' }}>
-          <AlertTriangle size={20} color="#d97706" />
+        <div className="card card-pad row" style={{ marginBottom: 20, background: 'var(--amber-50)', borderColor: 'var(--amber-line)' }}>
+          <AlertTriangle size={20} style={{ color: 'var(--amber-600)' }} />
           <span>
             <strong>Due {date(filing.dueDate)}</strong> ({relativeDays(filing.dueDate)}). Please review and approve so we can submit to HMRC.
           </span>
@@ -53,7 +53,7 @@ export default function VatReturnPage() {
 
         <div className="stack" style={{ gap: 20 }}>
           <Card title="Amount to pay">
-            <div style={{ fontSize: 34, fontWeight: 800, color: 'var(--navy-800)' }}>{money(filing.amount ?? 0)}</div>
+            <div style={{ fontSize: 34, fontWeight: 800, color: 'var(--heading)' }}>{money(filing.amount ?? 0)}</div>
             <p className="subtle" style={{ marginTop: 6 }}>Collected by Direct Debit 3 working days after the due date.</p>
           </Card>
           <Card title="Previous returns">
@@ -93,7 +93,7 @@ export default function VatReturnPage() {
         >
           <p>You are about to approve a net VAT payment of <strong>{money(filing.amount ?? 0)}</strong> for {vatDraft.period.toLowerCase()}.</p>
           <label className="row" style={{ marginTop: 18, alignItems: 'flex-start' }}>
-            <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} style={{ marginTop: 3, accentColor: '#16a34a' }} />
+            <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} style={{ marginTop: 3 }} />
             <span className="muted">
               When you submit this VAT information you are making a legal declaration that the information is true and complete. A false declaration can result in prosecution.
             </span>

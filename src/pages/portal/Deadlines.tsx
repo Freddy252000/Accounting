@@ -24,7 +24,7 @@ export default function PortalDeadlines() {
                 return (
                   <div className="list-item" key={d.id}>
                     <div style={{ width: 56, textAlign: 'center' }}>
-                      <div style={{ fontSize: 22, fontWeight: 800, color: 'var(--navy-800)' }}>{date(d.date, { day: 'numeric' })}</div>
+                      <div style={{ fontSize: 22, fontWeight: 800, color: 'var(--heading)' }}>{date(d.date, { day: 'numeric' })}</div>
                       <div className="subtle">{date(d.date, { weekday: 'short' })}</div>
                     </div>
                     <span className="ic-box ic-amber"><CalendarDays size={18} /></span>
